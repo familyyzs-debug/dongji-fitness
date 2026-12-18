@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b6e3d9"/><stop offset=".65" stop-color="#fff5cf"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#c5e9d5"/><stop offset="1" stop-color="#62baa8"/></linearGradient>
+<path id="fir" d="M0 0l-9 30 4-2-10 24 6-3-12 26 8-3-13 25H26L14 72l7 3-12-26 6 3L5 28l4 2Z"/>
+<g id="wood"><use href="#fir" transform="translate(0 19) scale(.8)"/><use href="#fir" x="23"/><use href="#fir" transform="translate(45 40) scale(.6)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V340H0Z"/>
+<circle cx="535" cy="121" r="57" fill="#ffb561"/>
+<path fill="#fff9df" d="M303 81q26-7 46-6 20-23 43-3 19-5 39 9M604 105q18-8 42-7 16-17 31-3l45 10"/>
+<path fill="#8ac6b7" d="M0 190L159 146 218 164 342 111 398 144 422 136 500 178 559 151 594 157 701 88 800 140V240H0"/>
+<path fill="#58a99e" d="M0 159L179 130 254 167 299 156 427 211 513 194 572 181 615 156 650 160 800 97V240H0"/>
+<path fill="#28827c" d="M0 139Q250 141 367 212L470 234H0M800 136L620 202 520 226H800"/>
+<path fill="url(#water)" d="M0 222H800V340H0Z"/>
+<path stroke="#fff4c8" stroke-width="3" stroke-linecap="round" d="M450 228h108m-75 7h100m-107 9h61m-40 10h69m-98 11h49m19 8h33m-68 11h46"/>
+<g fill="#17665f"><use href="#wood" x="710" y="121"/><use href="#wood" x="661" y="152"/><use href="#wood" transform="translate(596 192) scale(.5)"/><path d="M800 190Q710 205 555 241L800 247Z"/></g>
+<g fill="#0c514b"><use href="#wood" transform="translate(747 50) scale(2.3)"/><use href="#wood" transform="translate(689 147) scale(1.4)"/><use href="#wood" x="641" y="214"/><path d="M800 220Q730 300 450 339H800Z"/></g>
+<path fill="#21746a" d="M0 190L225 240 313 280 470 313 530 340H0"/>
+<g fill="#21746a"><use href="#wood" x="211" y="165"/><use href="#wood" transform="translate(270 222) scale(.7)"/></g>
+<path fill="none" stroke="#22655a" stroke-width="3" stroke-linecap="round" d="M428 65q9-1 15 6 4-9 14-11m10-15q6 0 10 4 2-6 9-8m-80 46q5 0 9 4 2-6 9-8"/>
+</svg>

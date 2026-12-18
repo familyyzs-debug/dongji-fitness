@@ -1,0 +1,185 @@
+.faculty {
+  margin-top: 16px;
+}
+.coachGrid,
+.quarterMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.coachGrid button {
+  padding: 15px 10px;
+  justify-content: flex-start;
+  gap: 12px;
+  background: #eff7f1;
+  border-radius: 14px;
+  text-align: left;
+}
+.coachGrid small,
+.quarterMetrics small {
+  display: block;
+  margin-top: 4px;
+}
+.coachGrid button:nth-child(2) {
+  background: #fff4e1;
+}
+.coachGrid button:nth-child(3) {
+  background: #eaf3fa;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #146451;
+  color: #fff;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.coachGrid button:nth-child(2) .mark {
+  background: #a05b20;
+}
+.coachGrid button:nth-child(3) .mark {
+  background: #386186;
+}
+.season {
+  max-width: 780px;
+  margin: auto;
+}
+.season section {
+  margin-top: 16px;
+  padding: 21px;
+}
+.seasonTop {
+  background: linear-gradient(115deg, #10493e, #176c58);
+  color: white;
+  border-radius: 22px;
+  padding: 23px;
+  margin: 8px 0;
+}
+.points {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.points span {
+  font-size: 18px;
+  color: #ffdb87;
+}
+.quarterMetrics {
+  grid-template-columns: repeat(4, 1fr);
+}
+.quarterMetrics b {
+  font-size: 23px;
+}
+.quarterMetrics small {
+  color: #def4eb;
+}
+.month {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px 1fr 50px;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.month b {
+  text-align: right;
+}
+.month i,
+.month em {
+  display: block;
+  height: 9px;
+  background: #edf2ef;
+  border-radius: 8px;
+}
+.month em {
+  background: #2b8c70;
+}
+.lift {
+  border-top: 1px solid #e6eee9;
+  margin-top: 9px;
+}
+.lift summary {
+  display: block;
+  padding: 14px 0 5px;
+}
+.lift summary::-webkit-details-marker {
+  display: none;
+}
+.lift summary .row + .row {
+  margin: 5px 0;
+  color: #106452;
+  font-weight: 500;
+  font-size: 14px;
+}
+.lift summary b:after {
+  content: " ＋";
+  font-weight: 400;
+  color: #598079;
+}
+.lift[open] summary b:after {
+  content: " −";
+}
+.stars {
+  font-size: 21px;
+  color: #ad6500;
+}
+.stars span {
+  color: #849890;
+}
+.threshold {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  gap: 5px;
+  padding: 10px;
+  background: #f3f8f5;
+  margin: 5px 0;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.season .caption {
+  margin-top: 10px;
+}
+#past {
+  scroll-margin-top: 15px;
+}
+@media (max-width: 760px) {
+  .coachGrid {
+    gap: 5px;
+  }
+  .coachGrid button {
+    padding: 12px 2px;
+    text-align: center;
+    flex-direction: column;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .coachGrid small {
+    font-size: 12px;
+  }
+  .mark {
+    width: 35px;
+    height: 35px;
+  }
+  .faculty {
+    margin-top: 12px;
+    padding: 10px 12px 14px;
+  }
+  .season section,
+  .seasonTop {
+    padding: 16px;
+  }
+  .quarterMetrics small {
+    font-size: 12px;
+  }
+  .quarterMetrics {
+    gap: 4px;
+  }
+  .lift summary b {
+    font-size: 15px;
+  }
+  .stars {
+    font-size: 18px;
+  }
+}

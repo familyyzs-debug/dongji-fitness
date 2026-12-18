@@ -1,0 +1,183 @@
+.academy {
+  max-width: 960px;
+  margin: auto;
+}
+.academy > h2 {
+  font-size: 26px;
+}
+.mentorTabs,
+.refs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.mentorTabs button {
+  padding: 0 17px;
+  border-radius: 30px;
+  background: white;
+  color: #36574f;
+  border: 1px solid #deebe4;
+}
+.mentorTabs [aria-pressed="true"] {
+  background: #106452;
+  color: #fff;
+}
+.intro {
+  background:
+    linear-gradient(95deg, #dff4e7 52%, transparent 96%),
+    url(lake.svg) right bottom/auto 100% no-repeat,
+    #dff4e7;
+  border-radius: 22px;
+  padding: 26px;
+}
+.intro h2 {
+  font-size: 25px;
+  margin: 6px 0;
+}
+.intro p {
+  max-width: 63%;
+}
+.intro small {
+  color: #176351;
+  font-weight: 600;
+}
+.syllabus {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: start;
+  gap: 16px;
+  margin: 16px 0;
+}
+.lessons {
+  padding: 18px 14px;
+}
+.lessons h2 {
+  margin: 0 10px 12px;
+}
+.lessons button {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  justify-content: start;
+  gap: 5px;
+  padding: 15px 12px;
+  border-radius: 14px;
+}
+.lessons [aria-pressed="true"] {
+  background: #def3e8;
+  color: #0c614e;
+}
+.lesson h3 {
+  font-size: 16px;
+  margin: 16px 0 4px;
+}
+.lesson h2 {
+  font-size: 22px;
+}
+.caption,
+.refs {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.caption {
+  margin-top: 5px;
+  color: #517068;
+}
+.prescription {
+  margin: 14px 0;
+}
+.prescription .row {
+  padding: 15px 0;
+  border-bottom: 1px solid #e5eee8;
+}
+.prescription span {
+  white-space: nowrap;
+  font-size: 14px;
+  color: #176351;
+}
+.lesson .primary {
+  width: 100%;
+  margin: 14px 0;
+}
+.lesson details {
+  border-top: 1px solid #e2ece8;
+}
+.lesson details p {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.refs {
+  gap: 15px;
+}
+.workout .target {
+  margin: 4px 0 12px;
+  color: #106452;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  nav {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  nav button {
+    width: 23%;
+    white-space: nowrap;
+  }
+  .mentorTabs {
+    gap: 5px;
+  }
+  .mentorTabs button {
+    font-size: 14px;
+    padding: 0 6px;
+    flex: auto;
+  }
+  .intro {
+    padding: 18px;
+    background:
+      linear-gradient(105deg, #dff4e7 30%, #dff4e7ef 76%, #dff4e7aa),
+      url(lake.svg) right bottom/auto 100% no-repeat;
+  }
+  .intro p {
+    max-width: none;
+  }
+  .syllabus {
+    display: block;
+  }
+  .lessons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .lessons h2 {
+    display: none;
+  }
+  .lessons button {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+  .lessons small {
+    font-size: 12px;
+  }
+  .lesson {
+    padding: 18px 15px;
+  }
+  .prescription b {
+    font-size: 15px;
+  }
+  .prescription .row {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .workout h2 {
+    font-size: 16px;
+  }
+  .workout > .row button {
+    flex: none;
+  }
+  .workout summary small {
+    margin-left: 5px;
+  }
+}
