@@ -1,0 +1,56 @@
+name: Publish Dongji v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'familyyzs-debug/dongji-fitness' && github.event.before == '9f21cb88e40a4367d9827821d42f2353a570b557'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Build the offline page from the reviewed commit
+        run: |
+          git init -q
+          git fetch -q --depth=1 https://github.com/"$GITHUB_REPOSITORY".git 9f21cb88e40a4367d9827821d42f2353a570b557
+          git checkout -q FETCH_HEAD -- public
+          python3 - dongji-fitness.html <<'PY'
+          from pathlib import Path
+          import base64, re, sys
+          p = Path("public")
+          html = (p / "index.html").read_text(encoding="utf-8")
+          def css(m):
+              return "<style>\n" + (p / m[1]).read_text(encoding="utf-8") + "\n</style>"
+          def js(m):
+              return "<script>\n" + (p / m[1]).read_text(encoding="utf-8") + "\n</script>"
+          html, styles = re.subn(r'<link\s+rel="stylesheet"\s+href="([a-z]+\.css)"\s*/?>', css, html)
+          html, scripts = re.subn(r'<script src="([a-z]+\.js)"></script>', js, html)
+          assert styles == 2 and scripts == 7
+          for file in ("icon.svg", "icon.png", "lake.svg"):
+              mime = "image/png" if file.endswith(".png") else "image/svg+xml"
+              html = html.replace(file, "data:" + mime + ";base64," + base64.b64encode((p / file).read_bytes()).decode())
+          assert not re.search(r'<(?:script|img|link)\b[^>]*(?:src|href)="(?!data:)|url\((?!data:)', html)
+          Path(sys.argv[1]).write_bytes(html.encode("utf-8"))
+          PY
+          echo '9021e993a01df6803bc8c0c0584dc333a6f789205c1b2b78d3ca021f43a9b79b  dongji-fitness.html' | sha256sum -c -
+      - name: Publish the verified attachment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          动迹首个正式版本。下载附件 **dongji-fitness.html**，保存到固定位置，用桌面浏览器打开即可使用，无需安装或注册。
+          
+          - 逐组记录重量、次数和训练草稿
+          - 3 套训练体系，10 个名师模板训练日
+          - 自定义季度目标、星级成就和历史报告
+          - 日历提醒与 JSON 备份
+          
+          **数据保存在当前浏览器本地。** 更换浏览器、移动或重命名 HTML 文件、清理网站数据之前，请先导出备份。独立版没有云端同步。iPhone 文件预览可能只显示代码，建议使用网页部署版。
+          
+          需要自行部署时，请下载 GitHub 自动生成的源码并参阅 README。外部教学链接需联网。
+          
+          SHA-256 · `9021e993a01df6803bc8c0c0584dc333a6f789205c1b2b78d3ca021f43a9b79b`
+          NOTES
+          gh release create v1.0.0 dongji-fitness.html --target 9f21cb88e40a4367d9827821d42f2353a570b557 --repo "$GITHUB_REPOSITORY" --title "动迹 Dongji Fitness v1.0.0" --notes-file notes.md
